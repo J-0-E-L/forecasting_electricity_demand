@@ -3,14 +3,13 @@ from matplotlib import pyplot as plt
 import pandas as pd
 import numpy as np
 
-data = pd.read_csv("data/VIC1_demand.csv")
-data["interval_datetime"] = pd.to_datetime(data["interval_datetime"], utc=False)
-x, y = data.resample("D").mean().transpose().values
+in_filename = "data/demand.csv"
+data = pd.read_csv(in_filename)
+data["INTERVAL_DATETIME"] = pd.to_datetime(data["INTERVAL_DATETIME"])
+data.set_index("INTERVAL_DATETIME", inplace=True)
 
-print(x)
-#x, y = data[0 <= data["interval_datetime"].dt.hour <= 24)].head(24*2*30).transpose().values
 fig, ax = plt.subplots()
 
-ax.plot(x, y)
-ax.tick_params(labelbottom=False)
+week_means = data["VIC1"].resample("D").mean()
+week_means.plot(ax=ax)
 fig.savefig("out")
